@@ -4,13 +4,38 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
+import ActivityList from './activityList';
+import type { PublicEventsResponse } from '@/types/github';
 
 const projects = [
   { number: "01", title: "Find a Cosplay: Costume Resource Management System", type: "Developer · 2026", description: "A universal hub to find and review costume resources and materials from several storefronts.", className: "project-findacosplay", href: "https://findacosplay.onrender.com/home" },
   { number: "02", title: "CMU C Sharp: University Organization's Website", type: "Developer · 2026", description: "The official website for Carnegie Mellon University's student-run singing organization, C Sharp.", className: "project-csharp", href: "https://cmucsharp.com/" }
 ];
 
-export default function Home() {
+async function getGitHubActivity(username: string): Promise<PublicEventsResponse> {
+  const res = await fetch(`https://api.github.com/users/${username}/events/public?per_page=15`, {
+    headers: {
+      Accept: 'application/vnd.github+json',
+      // Optional: Add token to increase rate limit from 60 to 5,000 req/hr
+      ...(process.env.GITHUB_TOKEN && {
+        Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      }),
+    },
+    // Cache the response on the server for 1 hour (3600 seconds)
+    next: { revalidate: 3600 },
+  });
+
+  if (!res.ok) {
+    throw new Error(`Failed to fetch activity: ${res.statusText}`);
+  }
+
+  return res.json();
+}
+
+export default async function Home() {
+  const username = 'sreed119'; // Replace with target GitHub username
+  const events = await getGitHubActivity(username);
+  
   return (
     <div className="portfolio-shell">
       <header className="site-header page-frame">
@@ -36,9 +61,18 @@ export default function Home() {
             <a className="text-link" href="/about#experience">View my Experience <ArrowUpRight size={17} /></a>
           </div>
         </section>
+        <section className="activity-list page-frame">
+          <div className="section-heading">
+            <p className="eyebrow">
+              <a href="https://github.com/sreed119" target="_blank" aria-label="GitHub"><Image src="/GitHub_Invertocat_Black.svg" alt="GitHub" width={18} height={18} /></a>
+              GitHub Activity (The Last 30 Days)</p>
+            <span className="section-note">My Recent GitHub Contributions</span>
+          </div>
+          <ActivityList events={events} />
+        </section>
         <section className="work-section page-frame" id="work">
           <div className="section-heading">
-            <p className="eyebrow">Projects <span>(02)</span></p>
+            <p className="eyebrow">Projects <span>(03)</span></p>
             <span className="section-note">A selection of recent projects</span>
           </div>
           <div className="project-list">{projects.map((project) => <a className="project-row" href={project.href} target="_blank" rel="noopener noreferrer" key={project.number}>
@@ -57,6 +91,7 @@ export default function Home() {
         <section className="contact-section page-frame" id="contact">
           <div>
             <p className="eyebrow">Professional Development</p>
+            <br />
             <h2>Seeking Entry-Level <br /><em>Full-Stack Developer</em> Roles</h2>
           </div>
           <div className="contact-links">
@@ -69,8 +104,8 @@ export default function Home() {
       </main>
       <footer className="site-footer page-frame"><span>© 2026 Stephanie Reed</span>
         <div className="social-links">
-          <a href="https://www.linkedin.com/in/stephanie-reed-3a5ba6238/" target="_blank" aria-label="LinkedIn"><Image src="/Linkedin-Logo.svg" alt="" width={18} height={18} /></a>
-          <a href="https://github.com/sreed119" target="_blank" aria-label="GitHub"><Image src="/GitHub_Invertocat_Black.svg" alt="" width={18} height={18} /></a>
+          <a href="https://www.linkedin.com/in/stephanie-reed-3a5ba6238/" target="_blank" aria-label="LinkedIn"><Image src="/Linkedin-Logo.svg" alt="LinkedIn" width={18} height={18} /></a>
+          <a href="https://github.com/sreed119" target="_blank" aria-label="GitHub"><Image src="/GitHub_Invertocat_Black.svg" alt="GitHub" width={18} height={18} /></a>
           <a href="mailto:stephanie.reed.3026@gmail.com" aria-label="Email"><Mail size={18} /></a>
         </div>
         <a href="#top">Back to top ↑</a>
