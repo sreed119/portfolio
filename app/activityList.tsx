@@ -108,7 +108,7 @@ function formatActivityLabel(activity: string, count: number): string {
   }
 
   if (activity === 'fork') {
-    return `${count === 1 ? 'repository' : 'repositories'} forked`;
+    return `repositor${count === 1 ? 'y' : 'ies'} forked`;
   }
 
   if (activity === 'other activity') {

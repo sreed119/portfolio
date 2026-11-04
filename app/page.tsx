@@ -13,7 +13,7 @@ const projects = [
 ];
 
 async function getGitHubActivity(username: string): Promise<PublicEventsResponse> {
-  const res = await fetch(`https://api.github.com/users/${username}/events/public?per_page=15`, {
+  const res = await fetch(`https://api.github.com/users/${username}/events`, {
     headers: {
       Accept: 'application/vnd.github+json',
       // Optional: Add token to increase rate limit from 60 to 5,000 req/hr
