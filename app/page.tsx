@@ -5,11 +5,13 @@ import {
 import Link from "next/link";
 import Image from "next/image";
 import ActivityList from './activityList';
+import RandomFact from './randomFact';
 import type { PublicEventsResponse } from '@/types/github';
 
 const projects = [
-  { number: "01", title: "Find a Cosplay: Costume Resource Management System", type: "Developer · 2026", description: "A universal hub to find and review costume resources and materials from several storefronts.", className: "project-findacosplay", href: "https://findacosplay.onrender.com/home" },
-  { number: "02", title: "CMU C Sharp: University Organization's Website", type: "Developer · 2026", description: "The official website for Carnegie Mellon University's student-run singing organization, C Sharp.", className: "project-csharp", href: "https://cmucsharp.com/" }
+  { number: "01", title: "CMU Award-Winning iOS App: Afterglow", type: "Developer · 2026", description: "A social photo-sharing app designed to make capturing moments more fun and less stressful. Won 2nd Place in the Carnegie Mellon Information Systems Program’s Annual Mobile App Competition (December 2026).", className: "project-afterglow", href: "https://github.com/MichaelYeh507/axolotls-app", img: "/images/afterglow.png" },
+  { number: "02", title: "Find a Cosplay: Costume Resource Management System", type: "Developer · 2026", description: "A universal hub to find and review costume resources and materials from several storefronts.", className: "project-findacosplay", href: "https://findacosplay.onrender.com/home", img: "/images/findacosplay.png" },
+  { number: "03", title: "CMU C Sharp: University Organization's Website", type: "Developer · 2026", description: "The official website for Carnegie Mellon University's student-run singing organization, C Sharp.", className: "project-csharp", href: "https://cmucsharp.com/", img: "/images/csharp.png" }
 ];
 
 async function getGitHubActivity(username: string): Promise<PublicEventsResponse> {
@@ -50,13 +52,16 @@ export default async function Home() {
       </header>
       <main id="top">
         <section className="hero page-frame">
-          <p className="eyebrow reveal">Full-Stack Developer</p>
+          <p className="eyebrow reveal">
+            Full-Stack Developer <br/>
+            <b>Did You Know?</b> &rarr; <RandomFact />
+          </p>
           <h1 className="hero-title reveal">Stephanie Reed</h1>
           <div className="hero-photo reveal"><Image src="/images/stephanieReedHeadshot.png" alt="Stephanie Reed" fill priority sizes="(max-width: 700px) 42vw, 260px" /></div>
           <div className="hero-bottom reveal">
             <p className="hero-intro">
               I&rsquo;m Stephanie Reed, a senior at Carnegie Mellon University majoring in Information Systems with an additional major in Human-Computer Interaction.
-              Aspiring full-stack developer, Teaching Assistant for Application Design and Development, and a member of CMU&rsquo;s student choir, C Sharp.
+              Aspiring full-stack developer, Head Teaching Assistant for Application Design and Development, and a member of CMU&rsquo;s student choir, C Sharp.
             </p>
             <a className="text-link" href="/about#experience">View my Experience <ArrowUpRight size={17} /></a>
           </div>
@@ -78,7 +83,7 @@ export default async function Home() {
           <div className="project-list">{projects.map((project) => <a className="project-row" href={project.href} target="_blank" rel="noopener noreferrer" key={project.number}>
             <div className={`project-art ${project.className}`}>
               <span>{project.number}</span>
-              <Image className="project-image" src={project.number === "01" ? "/images/findacosplay.png" : "/images/csharp.png"} alt={`${project.title} preview`} fill sizes="(max-width: 700px) 100vw, 55vw" />
+              <Image className="project-image" src={project.img} alt={`${project.title} preview`} fill sizes="(max-width: 700px) 100vw, 55vw" />
             </div>
             <div className="project-copy">
               <span className="project-type">{project.type}</span>

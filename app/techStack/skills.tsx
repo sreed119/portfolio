@@ -1,6 +1,7 @@
 export const skills = [
     { name: "Swift", type: "Front-End", experiences: [
-        "67-443: Mobile App Development"
+        "67-443: Mobile App Development",
+        "Afterglow"
     ] },
     { name: "TypeScript", type: "Front-End", experiences: [
         "Software Engineering Intern at Mitsubishi Electric Power Products, Inc.",
@@ -37,7 +38,8 @@ export const skills = [
     ] },
     { name: "Firebase", type: "Databases", experiences: [
         "Software Development Intern at CBites",
-        "67-443: Mobile App Development"
+        "67-443: Mobile App Development",
+        "Afterglow"
     ] },
     { name: "React", type: "Frameworks and Libraries", experiences: [
         "Software Engineering Intern at Mitsubishi Electric Power Products, Inc.",

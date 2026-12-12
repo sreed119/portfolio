@@ -84,9 +84,9 @@ export default function About() {
           </div>
           <div className="teaching-grid">
             <div className="teaching-copy">
-              <p>I am a Teaching Assistant for <b>67-272: Application Design and Development</b>. This is a core course for the CMU&rsquo;s Information Systems program that teaches students how to build applications in Ruby on Rails. In my time as a teaching assistant, I run weekly labs teaching students React, MVC Software Architecutre, RESTful APIs, and other foundational skills for building software.</p>
+              <p>I am the Head Teaching Assistant of Grading for <b>67-272: Application Design and Development</b>. This is a core course for the CMU&rsquo;s Information Systems program that teaches students how to build applications in Ruby on Rails. In my time as a teaching assistant, I run weekly labs teaching students React, MVC Software Architecutre, RESTful APIs, and other foundational skills for building software.</p>
               <br />
-              <p>This coming spring, I will be the <b>Head Teaching Assistant</b> of grading for the course. I will facilitate the grading process of all assignments (exams, quizzes, and projects) for all TAs on staff.</p>
+              <p> As Head TA, I facilitate the grading process of all assignments (exams, quizzes, and projects) for all TAs on staff.</p>
             </div>
             <div className="teaching-art">
               <Image
@@ -118,9 +118,9 @@ export default function About() {
               <ul className="course-list">
                 <li>17-313: Software Engineering</li>
                 <li>67-262: Database Development</li>
-                <li>67-272: Application Design and Development <b>[Teaching Assistant]</b></li>
+                <li>67-272: Application Design and Development <b>[Head Teaching Assistant]</b></li>
                 <li>67-373: Information Systems Consulting Project</li>
-                <li>67-443: Mobile App Development <b>[Currently Taking]</b></li>
+                <li>67-443: Mobile App Development <b>[Received Award for semester-long project: Afterglow]</b></li>
               </ul>
             </div>
             <div className="course-group">
@@ -131,7 +131,8 @@ export default function About() {
                 <li>05-410: User-Centered Research and Evaluation (UCRE)</li>
                 <li>05-317: Design of AI Products</li>
                 <li>05-361: Advanced Interaction Design</li>
-                <li>05-315: Persuasive Design <b>[Currently Taking]</b></li>
+                <li>05-315: Persuasive Design</li>
+                <li>05-571: Undergraduate Capstone in Human-Computer Interaction <b>[Currently Taking]</b></li>
               </ul>
             </div>
           </div>
