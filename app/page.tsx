@@ -41,7 +41,7 @@ export default async function Home() {
   return (
     <div className="portfolio-shell">
       <header className="site-header page-frame">
-        <a className="wordmark" href="#top" aria-label="Go to top">Stephanie Reed</a>
+        <Link className="wordmark" href="/" aria-label="Go to home page">Stephanie Reed</Link>
         <nav className="site-nav" aria-label="Primary navigation">
           <Link href="/#work">Projects</Link>
           <Link href="/about">About</Link>
